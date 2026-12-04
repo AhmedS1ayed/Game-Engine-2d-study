@@ -1,0 +1,40 @@
+# Build trees
+build/
+build-*/out/
+cmake-build-*/
+compile_commands.json
+
+# IDE / tooling
+.idea/
+.vscode/
+.vs/
+*.swp
+*.swo
+*~
+.cache/
+.clangd/
+.ccls-cache/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Compiled artifacts
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+
+# FetchContent / CMake package caches (if created in-tree)
+_deps/
+
+# Python / helper env noise
+__pycache__/
+*.pyc
+.venv/
