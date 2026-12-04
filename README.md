@@ -27,7 +27,8 @@ Application  →  Gameplay  →  Scene/World  →  Assets  →  Renderer  →  P
 - CMake **3.20+**
 - A C++20 compiler (GCC 10+, Clang 12+, or MSVC 2019+)
 - OpenGL 3.3 capable drivers
-- On Linux: X11 (or Wayland) development packages so GLFW can build  
+- On Linux: **X11** development packages so GLFW can build (Wayland is disabled
+  in this repo’s CMake to avoid a `wayland-scanner` dependency)  
   Example (Debian/Ubuntu):  
   `sudo apt install build-essential cmake libgl1-mesa-dev xorg-dev`
 
@@ -35,9 +36,11 @@ GLFW is fetched automatically via CMake `FetchContent`. Glad (OpenGL 3.3 Core lo
 
 ## Build
 
-Out-of-source builds only:
+Out-of-source builds only. If a previous configure failed (e.g. missing
+`wayland-scanner`), delete that build directory first and re-run cmake:
 
 ```bash
+rm -rf build build-release
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build -j
 ```

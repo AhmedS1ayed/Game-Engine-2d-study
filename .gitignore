@@ -1,6 +1,6 @@
 # Build trees
 build/
-build-*/out/
+build-*/
 cmake-build-*/
 compile_commands.json
 
