@@ -57,6 +57,20 @@ cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release -j
 ```
 
+CMake writes `build/compile_commands.json` (`CMAKE_EXPORT_COMPILE_COMMANDS` is on).
+**clangd** uses that file for go-to-definition, hover, and diagnostics.
+
+### Editor (Cursor / VS Code)
+
+1. Install the **clangd** extension (`llvm-vs-code-extensions.vscode-clangd`). The workspace
+   recommends it via `.vscode/extensions.json`.
+2. Open this folder as the workspace root (so `.clangd` and `.vscode/settings.json` apply).
+3. Configure and build once so `build/compile_commands.json` exists (commands above).
+4. Reload the window if go-to-definition still misses symbols after the first build.
+
+Workspace settings disable Microsoft **C/C++** IntelliSense to avoid conflicting with clangd.
+`.clangd` points the language server at the `build/` compilation database.
+
 ## Run
 
 ```bash

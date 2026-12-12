@@ -1,0 +1,4 @@
+# clangd reads compile flags from CMake's compile_commands.json.
+# Re-run cmake in build/ after adding sources or changing include paths.
+CompileFlags:
+  CompilationDatabase: build
