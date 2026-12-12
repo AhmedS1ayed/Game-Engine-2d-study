@@ -93,6 +93,7 @@ mario_set_warnings(mario_game)
 
 add_library(mario_app STATIC
   src/app/application.cpp
+  src/app/fixed_timestep.cpp
 )
 add_library(mario::app ALIAS mario_app)
 target_include_directories(mario_app PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
