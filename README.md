@@ -2,7 +2,7 @@
 
 Study-focused **Mario-like 2D engine** in C++20 and OpenGL. The goal is a readable layered architecture you can learn from — not a commercial engine.
 
-This repository currently contains the **scaffold**: CMake layer libraries, RAII window/context wrappers, and an empty window that clears to a solid color. The playable Mario slice comes later.
+This repository has the **scaffold** plus an **engine core loop**: CMake layer libraries, RAII window/context, fixed-timestep simulation ticks, and keyboard input with edge detection. The window still clears to a solid color; sprites and the Mario slice come later.
 
 ## Architecture (layers)
 
@@ -19,7 +19,7 @@ Application  →  Gameplay  →  Scene/World  →  Assets  →  Renderer  →  P
 | `mario_assets`     | `src/assets`                   | Texture/level load stubs                  |
 | `mario_world`      | `src/world`                    | Entity + component stores                 |
 | `mario_game`       | `src/game`                     | Player / tile map stubs                   |
-| `mario_app`        | `src/app`                      | Init order + main loop                    |
+| `mario_app`        | `src/app`                      | Init order, fixed timestep, main loop     |
 | `mario` (exe)      | `src/main.cpp`                 | Entry point                               |
 
 ## Requirements
@@ -60,6 +60,8 @@ cmake --build build-release -j
 
 You should see a window cleared to a solid blue-ish color. Press **Escape** or close the window to exit.
 
+Input (core loop; gameplay not wired yet): **A/←** left, **D/→** right, **Space/W/↑** jump, **Esc** quit.
+
 ## Layout
 
 ```
@@ -83,4 +85,4 @@ You should see a window cleared to a solid blue-ish color. Press **Escape** or c
 
 ## Status
 
-Scaffold only. Not yet implemented: sprite batching, texture loading, tile collision, camera follow, or a playable level.
+Core loop is in place (fixed timestep + input edges). Not yet implemented: sprite batching, texture loading, tile collision, camera follow, or a playable level.
