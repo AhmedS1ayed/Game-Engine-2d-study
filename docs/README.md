@@ -1,10 +1,11 @@
 # Docs
 
-Canonical architecture and practices live in the Cursor Project Library:
+Architecture and practices for the engine, versioned with the code:
 
-- `architecture.md` — layers, main loop, entity model, rendering approach
-- `cpp-practices.md` — CMake, RAII, ownership, warnings, testing
-- `project-context.md` — goals, stack, decisions
-- `subsystem-map.md` — dependency diagram and ownership sketch
+- [architecture.md](./architecture.md) — layers, main loop, entity model, rendering approach
+- [cpp-practices.md](./cpp-practices.md) — CMake, RAII, ownership, warnings, testing
+- [project-context.md](./project-context.md) — goals, stack, decisions
+- [subsystem-map.md](./subsystem-map.md) — dependency diagram and ownership sketch
+- [plan.md](./plan.md) — milestone plan and status
 
-This folder can hold local copies or engine-specific notes as the repo grows.
+Update these alongside code changes that move layer boundaries or decisions.

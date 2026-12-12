@@ -32,17 +32,21 @@ InputState Input::sample(const Window& window) {
       keyDown(handle, GLFW_KEY_SPACE) || keyDown(handle, GLFW_KEY_W) ||
       keyDown(handle, GLFW_KEY_UP);
   const bool escape_down = keyDown(handle, GLFW_KEY_ESCAPE);
+  const bool start_down =
+      keyDown(handle, GLFW_KEY_ENTER) || keyDown(handle, GLFW_KEY_KP_ENTER);
 
   InputState state;
   state.left = makeButton(left_down, left_was_down_);
   state.right = makeButton(right_down, right_was_down_);
   state.jump = makeButton(jump_down, jump_was_down_);
   state.escape = makeButton(escape_down, escape_was_down_);
+  state.start = makeButton(start_down, start_was_down_);
 
   left_was_down_ = left_down;
   right_was_down_ = right_down;
   jump_was_down_ = jump_down;
   escape_was_down_ = escape_down;
+  start_was_down_ = start_down;
 
   return state;
 }
